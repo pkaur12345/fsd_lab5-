@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog Post Manager</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="header">
+      <div class="header-inner">
+        <h1 class="brand">📝 Blog Post Manager</h1>
+        <p class="subtitle">Create, edit and manage posts — neatly and quickly.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="left">
+        <div class="card form-card">
+          <h2 class="card-title">Create / Edit Post</h2>
+
+          <form id="postForm" class="post-form" autocomplete="off">
+            <input type="hidden" id="postId" />
+
+            <label class="label">Title</label>
+            <input id="title" class="input" type="text" placeholder="Post title" required />
+
+            <label class="label">Content</label>
+            <textarea id="content" class="textarea" placeholder="Write your post..." required></textarea>
+
+            <div class="form-row">
+              <button type="submit" class="btn primary">Save Post</button>
+              <button type="button" id="cancelEdit" class="btn ghost">Cancel</button>
+            </div>
+
+            <div id="message" class="message" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="toolbar">
+          <input id="search" class="search" type="search" placeholder="Search posts..." />
+          <select id="sort" class="select">
+            <option value="new">Newest</option>
+            <option value="old">Oldest</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+
+        <div id="posts" class="posts-grid">
+          <!-- posts injected here -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with ❤️ • Local demo</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
